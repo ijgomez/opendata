@@ -12,12 +12,12 @@ public class DateTimeHelper {
 
 
 	public static ZonedDateTime toZonedDateTime(String year, String month, String day) {
-		return ZonedDateTime.of(Integer.valueOf(year), Integer.valueOf(month), Integer.valueOf(day), 0, 0, 0, 0, ZoneId.systemDefault());
+		return ZonedDateTime.of(Integer.parseInt(year), Integer.parseInt(month), Integer.parseInt(day), 0, 0, 0, 0, ZoneId.systemDefault());
 	}
 	
 	public static ZonedDateTime toZonedDateTime(String year, String month, String day, String period) {
-		ZonedDateTime dateTime = ZonedDateTime.of(Integer.valueOf(year), Integer.valueOf(month), Integer.valueOf(day), 0, 0, 0, 0, ZoneId.systemDefault());
-		return dateTime.plusHours(Long.valueOf(period));
+		ZonedDateTime dateTime = ZonedDateTime.of(Integer.parseInt(year), Integer.parseInt(month), Integer.parseInt(day), 0, 0, 0, 0, ZoneId.systemDefault());
+		return dateTime.plusHours(Long.parseLong(period));
 	}
 	
 	public static ZonedDateTime toZonedDateTime(String date) {

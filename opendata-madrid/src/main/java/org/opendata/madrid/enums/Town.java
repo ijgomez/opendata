@@ -8,10 +8,10 @@ public enum Town {
 	MADRID(79, "Madrid");
 
 	@Getter
-	private Integer code;
+	private final Integer code;
 
 	@Getter
-	private String description;
+	private final String description;
 
 	private Town(Integer code, String description) {
 		this.code = code;

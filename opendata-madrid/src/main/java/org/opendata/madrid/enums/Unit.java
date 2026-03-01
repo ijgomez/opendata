@@ -15,7 +15,7 @@ public enum Unit {
     L_M2("l/m2");
 	
 	@Getter
-	private String code;
+	private final String code;
 	
 	private Unit(String code) {
 		this.code = code;

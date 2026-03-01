@@ -5,7 +5,7 @@ import lombok.Getter;
 public enum Technique {
 
 	FLUORESCENCIA(38, "Fluorescencia ultravioleta"), 
-	INFRAROJA(48, "Absorción infrarroja"),
+	INFRARROJA(48, "Absorción infrarroja"),
 	QUIMIO(8, "Quimioluminiscencia"), 
 	MICROBALANZA(47, "Microbalanza"),
 	ULTRAVIOLETA(06, "Absorción ultravioleta"), 
@@ -14,10 +14,10 @@ public enum Technique {
 	T98(98, "");
 
 	@Getter
-	private Integer code;
+	private final Integer code;
 
 	@Getter
-	private String description;
+	private final String description;
 
 	private Technique(Integer code, String description) {
 		this.code = code;

@@ -18,16 +18,7 @@ public class ObjectHelper {
 	}
 
 	
-	/**
-	 * Converts an {@link String} xml to object.
-	 * 
-	 * @param <E>
-	 * @param message
-	 * @param clazz
-	 * @return
-	 * @throws JAXBException
-	 * @throws XMLStreamException 
-	 */
+
 	@SuppressWarnings("unchecked")
 	public static <E> E toObject(final InputStream inputStream, Class<E> clazz) throws JAXBException, XMLStreamException {
 		var unmarshaller = JAXBContext.newInstance(clazz).createUnmarshaller();
