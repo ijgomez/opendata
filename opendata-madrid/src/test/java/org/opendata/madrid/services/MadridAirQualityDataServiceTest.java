@@ -13,17 +13,17 @@ import org.opendata.madrid.exceptions.OpenDataServiceException;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-public class MadridAirQualityDataServiceTest {
+class MadridAirQualityDataServiceTest {
 
 	private MadridAirQualityDataService madridAirQualityService;
 	
 	@BeforeEach
-	public void init () {
+	void init () {
 		this.madridAirQualityService = new MadridAirQualityDataService();
 	}
 	
 	@Test
-	public void testRealTimeTxtData() throws OpenDataServiceException {
+	void testRealTimeTxtData() throws OpenDataServiceException {
 		List<Measure> results = madridAirQualityService.readRealTimeTxtData();
 		assertNotNull(results);
 		assertNotEquals(0, results.size());
@@ -37,7 +37,7 @@ public class MadridAirQualityDataServiceTest {
 	}
 	
 	@Test
-	public void testRealTimeCsvData() throws OpenDataServiceException {
+	void testRealTimeCsvData() throws OpenDataServiceException {
 		List<Measure> results = madridAirQualityService.readRealTimeCsvData();
 		assertNotNull(results);
 		assertNotEquals(0, results.size());
@@ -51,7 +51,7 @@ public class MadridAirQualityDataServiceTest {
 	}
 	
 	@Test
-	public void testRealTimeXmlData() throws OpenDataServiceException {
+	void testRealTimeXmlData() throws OpenDataServiceException {
 		List<Measure> results = madridAirQualityService.readRealTimeXmlData();
 		assertNotNull(results);
 		assertNotEquals(0, results.size());
@@ -65,7 +65,7 @@ public class MadridAirQualityDataServiceTest {
 	}
 	
 	@Test
-	public void testReadHistoricalData() throws OpenDataServiceException {
+	void testReadHistoricalData() throws OpenDataServiceException {
 		List<Measure> results = madridAirQualityService.readHistoricalData(2022);
 		assertNotNull(results);
 		assertNotEquals(0, results.size());

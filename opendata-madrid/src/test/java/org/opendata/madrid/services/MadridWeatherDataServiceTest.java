@@ -10,17 +10,17 @@ import org.junit.jupiter.api.Test;
 import org.opendata.madrid.domain.Measure;
 import org.opendata.madrid.exceptions.OpenDataServiceException;
 
-public class MadridWeatherDataServiceTest {
+class MadridWeatherDataServiceTest {
 	
 	private MadridWeatherDataService madridWeatherDataService;
 	
 	@BeforeEach
-	public void init () {
+	void init () {
 		this.madridWeatherDataService = new MadridWeatherDataService();
 	}
 
 	@Test
-	public void testReadRealTimeTxtData() throws OpenDataServiceException {
+	void testReadRealTimeTxtData() throws OpenDataServiceException {
 		List<Measure> results = madridWeatherDataService.readRealTimeTxtData();
 		assertNotNull(results);
 		assertNotEquals(0, results.size());
@@ -34,7 +34,7 @@ public class MadridWeatherDataServiceTest {
 	}
 
 	@Test
-	public void testReadRealTimeCsvData() throws OpenDataServiceException {
+	void testReadRealTimeCsvData() throws OpenDataServiceException {
 		List<Measure> results = madridWeatherDataService.readRealTimeCsvData();
 		assertNotNull(results);
 		assertNotEquals(0, results.size());
@@ -48,7 +48,7 @@ public class MadridWeatherDataServiceTest {
 	}
 
 	@Test
-	public void testReadRealTimeXmlData() throws OpenDataServiceException {
+	void testReadRealTimeXmlData() throws OpenDataServiceException {
 		List<Measure> results = madridWeatherDataService.readRealTimeXmlData();
 		assertNotNull(results);
 		assertNotEquals(0, results.size());
@@ -62,7 +62,7 @@ public class MadridWeatherDataServiceTest {
 	}
 
 	@Test
-	public void testReadHistoricalHourlyData() throws OpenDataServiceException {
+	void testReadHistoricalHourlyData() throws OpenDataServiceException {
 		List<Measure> results;
 		
 		int[] years = {2019, 2020, 2021, 2022};
@@ -89,7 +89,7 @@ public class MadridWeatherDataServiceTest {
 	}
 
 	@Test
-	public void testReadHistoricalDailyData() throws OpenDataServiceException {
+	void testReadHistoricalDailyData() throws OpenDataServiceException {
 		List<Measure> results;
 		
 		int[] years = {2019, 2020, 2021, 2022};
