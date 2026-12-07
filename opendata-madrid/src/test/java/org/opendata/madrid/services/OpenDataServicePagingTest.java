@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.InetSocketAddress;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -200,7 +199,7 @@ class OpenDataServicePagingTest {
 		String url = airQuality.resolveResourceUrl(MadridAirQualityDataService.ACCUMULATED_DATASET_ID, "CSV");
 
 		long total;
-		HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
+		HttpURLConnection conn = (HttpURLConnection) java.net.URI.create(url).toURL().openConnection();
 		try {
 			assertEquals(200, conn.getResponseCode());
 			String header = conn.getHeaderField("totalRecords");

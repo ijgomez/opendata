@@ -60,7 +60,7 @@ public class OpenDataService<E> {
     	String what = "dataset '" + datasetId + "', format '" + format + "'";
     	HttpURLConnection httpConn = null;
     	try {
-			URL url = new URL(ckanPackageShowUrl + "?id=" + URLEncoder.encode(datasetId, StandardCharsets.UTF_8));
+			URL url = java.net.URI.create(ckanPackageShowUrl + "?id=" + URLEncoder.encode(datasetId, StandardCharsets.UTF_8)).toURL();
 			httpConn = (HttpURLConnection) url.openConnection();
 			int responseCode = httpConn.getResponseCode();
 			if (responseCode != HttpURLConnection.HTTP_OK) {
@@ -144,7 +144,7 @@ String pageUrl = fileURL;
 while (true) {
 HttpURLConnection httpConn = null;
 try {
-httpConn = (HttpURLConnection) new URL(pageUrl).openConnection();
+httpConn = (HttpURLConnection) java.net.URI.create(pageUrl).toURL().openConnection();
 int responseCode = httpConn.getResponseCode();
 if (responseCode != HttpURLConnection.HTTP_OK) {
 throw new OpenDataServiceException("No " + kind + " file to download. Server replied HTTP code: " + responseCode);
@@ -299,7 +299,7 @@ throw new OpenDataServiceException("Invalid header " + name + " '" + value + "' 
     	HttpURLConnection httpConn = null;
     	try {
 			List<E> result = new ArrayList<>();
-			URL url = new URL(fileURL);
+			URL url = java.net.URI.create(fileURL).toURL();
 			httpConn = (HttpURLConnection) url.openConnection();
 			int responseCode = httpConn.getResponseCode();
 			if (responseCode != HttpURLConnection.HTTP_OK) {

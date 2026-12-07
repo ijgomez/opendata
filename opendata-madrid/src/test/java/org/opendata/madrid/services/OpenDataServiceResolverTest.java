@@ -9,7 +9,6 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -192,7 +191,7 @@ class OpenDataServiceResolverTest {
 			String csv = csvUrls.get(List.of(LIVE_DATASETS).indexOf(dataset));
 			long total;
 			long firstPage;
-			HttpURLConnection conn = (HttpURLConnection) new URL(csv).openConnection();
+			HttpURLConnection conn = (HttpURLConnection) java.net.URI.create(csv).toURL().openConnection();
 			try {
 				assertEquals(200, conn.getResponseCode());
 				total = Long.parseLong(conn.getHeaderField("totalRecords").trim());
@@ -208,7 +207,7 @@ class OpenDataServiceResolverTest {
 	}
 
 	private static int statusOf(String url) throws IOException {
-		HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
+		HttpURLConnection conn = (HttpURLConnection) java.net.URI.create(url).toURL().openConnection();
 		try {
 			return conn.getResponseCode();
 		} finally {
