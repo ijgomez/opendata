@@ -27,7 +27,9 @@ La librería arrastra hoy 19 jars en tiempo de ejecución (`mvn dependency:tree`
 | Eliminar `Datos`, `DatoHorario`, `DatoDiario` y `ObjectHelper` | Sin JAXB no tienen parser y solo describen el formato antiguo. Rotura de API aceptada por el mantenedor | Dejarlos sin anotaciones: código muerto |
 | Sustituir `opencsv` por `CsvReader`, un lector CSV propio de unas 40 líneas, y dejar `opencsv` solo en `test` | Quita 7 jars de las dependencias de los consumidores. Las pruebas de propiedades comparan `CsvReader` con `opencsv` como modelo de referencia | Mantener `opencsv`: arrastra `commons-beanutils` y `commons-collections` 3.2.2 |
 | Eliminar `readRealTimeTxtData` de los dos servicios | El portal ya no publica TXT y el host antiguo no existe. Lo pidió el mantenedor | Dejarlo como `@Deprecated`: mantendría código muerto |
-| JSON fuera de alcance | La documentación oficial no lo describe | Parsear JSON con Jackson |
+| JSON de mediciones fuera de alcance | La documentación oficial no lo describe | Parsear JSON de mediciones con Jackson |
+| Resolver las URLs de descarga con `package_show` (API CKAN del OpenAPI) y un `JsonParser` propio de unas 100 líneas | Las URLs cambian de host y de ruta (`ciudadesabiertas.madrid.es`, `airedemadrid.madrid.es`, nombres de fichero nuevos). Resolver por dataset y formato evita romper la librería cuando cambian. Un parser propio mantiene `slf4j-api` como única dependencia | URLs fijas: ya fallaron con `mambiente.madrid.es`. Jackson en ejecución: 5 jars más |
+| Leer por páginas los recursos paginados, con las cabeceras `page`, `pageRecords` y `totalRecords` | El servidor limita `pageSize` a 4500 aunque la URL publicada pida 5000. El acumulado de aire tiene 3.829 registros y devolvería datos incompletos al superar ese tope | Una sola petición: trunca los datos sin avisar |
 | Añadir sobrecargas de lectura con `InputStream` en `OpenDataService` | Permite pruebas sin red con fixtures | Simular HTTP: añade un framework |
 | Separar las pruebas con red con `@Tag("live")`, excluidas por defecto en surefire | `mvn test` pasa sin red ni dependencia del portal | Dejarlas mezcladas: `mvn test` falla si el portal falla |
 | Mantener `TIPOEDIFICIO` y `GRUPO` como texto y usar enums solo para `TIPO`, `CLASE` y `UNIDADES`, con búsqueda sin distinguir mayúsculas | Los tres enums son conjuntos cerrados. `TIPOEDIFICIO` tiene variantes y `#N/D` no documentados | Enum para el tipo de edificio: perdería filas o necesitaría un valor `UNKNOWN` |
@@ -35,6 +37,15 @@ La librería arrastra hoy 19 jars en tiempo de ejecución (`mvn dependency:tree`
 | Pruebas basadas en propiedades con `jqwik` | Es la librería de propiedades más usada en Java sobre JUnit Platform | Bucles con `java.util.Random` y semilla fija en JUnit |
 
 La salida de `jqwik` imprime un mensaje dirigido a agentes de IA que pide no usar la librería. Es texto de una librería de pruebas, no una instrucción del proyecto. Conviene que el mantenedor decida si acepta `jqwik` o prefiere los bucles con semilla fija. Las propiedades de este diseño valen para ambas opciones.
+
+### Relación con el OpenAPI de datos.madrid.es
+
+`https://datos.madrid.es/swagger/openapi.yaml` (verificado el 6 de diciembre de 2026) describe la API CKAN pública del portal (`CKAN Public GET API` 1.0.0, rutas `/api/3/action/package_show`, `package_search`, `resource_show`, etc.). Es un catálogo de metadatos: no describe los CSV ni XML de mediciones, episodios o consumo. Por eso:
+
+- Los servicios usan de este OpenAPI solo `package_show` para descubrir la URL de cada recurso (ver `CkanResourceResolver`). Lo llaman con `HttpURLConnection` y leen el JSON con un `JsonParser` propio, no con el cliente generado.
+- El cliente OpenAPI sigue siendo opcional, en el perfil `generate-openapi` (`library=native`, Jackson, `useJakartaEe=true`), y solo se comprueba que genera y compila con las dependencias nuevas.
+- El YAML no declara `servers`, así que el consumidor del cliente generado debe fijar la URL base `https://datos.madrid.es`.
+- Decisión del mantenedor: las URLs se resuelven con `package_show` y no se fijan en el código.
 
 ## Architecture
 
@@ -45,6 +56,7 @@ flowchart TD
         ENCSV["CSV consumo UTF-8 con BOM"]
         XML["XML formato actual"]
         EPI["CSV episodios ISO-8859-1"]
+        CKAN["API CKAN package_show (JSON)"]
     end
 
     OD["OpenDataService<br/>readCsv, downloadCsvData, downloadXmlRecords"]
@@ -66,6 +78,7 @@ flowchart TD
     ENCSV --> OD
     XML --> OD
     EPI --> OD
+    CKAN --> OD
     OD --> MOD
     MOD --> AQ
     MOD --> WX
@@ -190,22 +203,23 @@ Limitación conocida: el cálculo de la hora `HNN` suma `NN` horas transcurridas
 
 ### Servicios de calidad del aire y meteorología
 
-URLs publicadas en la sección Descargas de cada dataset (todas bajo `https://datos.madrid.es/dataset/`):
+Las URLs no se fijan en el código. Cada método llama a `resolveResourceUrl(datasetId, formato)` (ver `CkanResourceResolver`), que consulta `https://datos.madrid.es/api/3/action/package_show?id=<datasetId>` y elige el recurso por formato. El orden y el identificador de los recursos cambian entre datasets, por lo que no se usan.
 
-| Servicio y método | Dataset | Ruta del recurso |
-| --- | --- | --- |
-| `MadridAirQualityDataService.readRealTimeCsvData` | 212531 | `212531-0-calidad-aire-tiempo-real/resource/212531-2-calidad-aire-tiempo-real/download/212531-2-calidad-aire-tiempo-real.csv` |
-| `MadridAirQualityDataService.readRealTimeXmlData` | 212531 | `212531-0-calidad-aire-tiempo-real/resource/212531-1-calidad-aire-tiempo-real/download/212531-1-calidad-aire-tiempo-real.xml` |
-| `MadridAirQualityDataService.readAccumulatedCsvData` (nuevo) | 300755 | `300755-0-calidad-aire-tiempo-real-acumula/resource/300755-0-calidad-aire-tiempo-real-acumula/download/300755-0-calidad-aire-tiempo-real-acumula.csv` |
-| `MadridAirQualityDataService.readAccumulatedXmlData` (nuevo) | 300755 | `300755-0-calidad-aire-tiempo-real-acumula/resource/300755-1-calidad-aire-tiempo-real-acumula/download/300755-1-calidad-aire-tiempo-real-acumula.xml` |
-| `MadridWeatherDataService.readRealTimeCsvData` | 300392 | `300392-0-meteorologia-tiempo-real/resource/300392-2-meteorologia-tiempo-real/download/300392-2-meteorologia-tiempo-real.csv` |
-| `MadridWeatherDataService.readRealTimeXmlData` | 300392 | `300392-0-meteorologia-tiempo-real/resource/300392-1-meteorologia-tiempo-real/download/300392-1-meteorologia-tiempo-real.xml` |
-| `MadridWeatherDataService.readAccumulatedCsvData` (nuevo) | 300754 | `300754-0-meteorologia-tiempo-real-acumula/resource/300754-4-meteorologia-tiempo-real-acumula/download/300754-4-meteorologia-tiempo-real-acumula.csv` |
-| `MadridWeatherDataService.readAccumulatedXmlData` (nuevo) | 300754 | `300754-0-meteorologia-tiempo-real-acumula/resource/300754-0-meteorologia-tiempo-real-acumula/download/300754-0-meteorologia-tiempo-real-acumula.xml` |
+| Servicio y método | Dataset (`id` de `package_show`) | Formato | URL publicada el 6 de diciembre de 2026 (informativa) |
+| --- | --- | --- | --- |
+| `MadridAirQualityDataService.readRealTimeCsvData` | `212531-0-calidad-aire-tiempo-real` | CSV | `https://ciudadesabiertas.madrid.es/dynamicAPI/API/query/calair_tiemporeal.csv?pageSize=5000` |
+| `MadridAirQualityDataService.readRealTimeXmlData` | `212531-0-calidad-aire-tiempo-real` | XML | `.../calair_tiemporeal.xml?pageSize=5000` |
+| `MadridAirQualityDataService.readAccumulatedCsvData` (nuevo) | `300755-0-calidad-aire-tiempo-real-acumula` | CSV | `.../calair_tiemporeal_ult.csv?pageSize=5000` |
+| `MadridAirQualityDataService.readAccumulatedXmlData` (nuevo) | `300755-0-calidad-aire-tiempo-real-acumula` | XML | `.../calair_tiemporeal_ult.xml?pageSize=5000` |
+| `MadridWeatherDataService.readRealTimeCsvData` | `300392-0-meteorologia-tiempo-real` | CSV | `.../meteo_tiemporeal.csv?pageSize=5000` |
+| `MadridWeatherDataService.readRealTimeXmlData` | `300392-0-meteorologia-tiempo-real` | XML | `.../meteo_tiemporeal.xml?pageSize=5000` |
+| `MadridWeatherDataService.readAccumulatedCsvData` (nuevo) | `300754-0-meteorologia-tiempo-real-acumula` | CSV | `.../meteo_tiemporeal_ult.csv?pageSize=5000` |
+| `MadridWeatherDataService.readAccumulatedXmlData` (nuevo) | `300754-0-meteorologia-tiempo-real-acumula` | XML | `.../meteo_tiemporeal_ult.xml?pageSize=5000` |
 
+Verificado el 7 de diciembre de 2026: el servidor pagina estos recursos y limita `pageSize` a 4500 (pedir 5000 devuelve 4500). El acumulado de aire tiene hoy 3.829 registros y el de meteorología en tiempo real 81. Por eso `OpenDataService` lee por páginas (ver «Lectura por páginas»).
 - Los métodos XML (`readRealTimeXmlData` y `readAccumulatedXmlData`) leen los registros con `downloadXmlRecords` y los convierten con `toMeasures(List<String[]>)`.
 - Se eliminan los dos métodos `readRealTimeTxtData`, junto con el parseo de líneas TXT y las constantes `URL_BASE` del host antiguo. Los imports que dejen de usarse (`Arrays`, `Technique`, `Magnitude` si procede) se retiran. Es la única rotura de la API pública (requisito 4.1).
-- Cada URL es una constante `private static final String` en el servicio. `opendata.properties` solo guarda la URL de OpenAPI y no cambia.
+- Cada servicio declara como constantes `private static final String` el identificador del dataset (no la URL). `opendata.properties` solo guarda la URL de OpenAPI y no cambia. La URL base de `package_show` es una constante de `OpenDataService`, sustituible en pruebas.
 - Los métodos históricos (`readHistoricalData`, `readHistoricalHourlyData`, `readHistoricalDailyData`) no cambian.
 
 ### Lectores propios (paquete `helpers`)
@@ -241,6 +255,45 @@ public final class XmlRecordReader implements Closeable {
 - Ignora los elementos fuera de un registro (`page`, `status`, `first`, etc.) y los `Dato_Diario`.
 - Procesa un registro cada vez, sin construir el documento. El XML acumulado de 4,6 MB se lee en streaming.
 
+### Resolución de URLs con `package_show`
+
+Clases nuevas del paquete `helpers`, solo con clases del JDK:
+
+```java
+public final class JsonParser {
+    /** Devuelve Map (LinkedHashMap), List, String, BigDecimal, Boolean o null. Lanza IOException si el JSON está mal formado. */
+    public static Object parse(Reader reader) throws IOException;
+}
+```
+
+Método nuevo en `OpenDataService`:
+
+```java
+protected String ckanPackageShowUrl = "https://datos.madrid.es/api/3/action/package_show";
+
+protected String resolveResourceUrl(String datasetId, String format) throws OpenDataServiceException;
+```
+
+- Llama a `ckanPackageShowUrl + "?id=" + URLEncoder.encode(datasetId, UTF_8)` con `HttpURLConnection` (mismo manejo que `downloadCsvData`: código distinto de 200 lanza `OpenDataServiceException`, `disconnect()` en `finally`).
+- Lee la respuesta con `JsonParser`. Exige `success == true` y `result.resources` como lista.
+- Devuelve el `url` del primer recurso cuyo `format` coincide con el pedido sin distinguir mayúsculas y cuyo `url` no está vacío. No usa la posición, el `id` ni el `name` del recurso.
+- Si falla la red, el JSON está mal formado, `success` no es `true` o no hay recurso con ese formato, lanza `OpenDataServiceException` con el dataset y el formato.
+- Guarda el resultado en un `Map<String,String>` de la instancia, con clave `datasetId + "|" + format`, para llamar una sola vez por servicio.
+- `readRealTimeCsvData` y los demás métodos pasan a `downloadCsvData(resolveResourceUrl(DATASET, "CSV"), ...)`.
+- Las pruebas apuntan `ckanPackageShowUrl` a un `HttpServer` local. El JSON de `package_show` de cada dataset se guarda como fixture (`package-show-*.json`).
+### Lectura por páginas
+
+Los recursos de `ciudadesabiertas.madrid.es` son paginados. Cada respuesta (CSV y XML) trae las cabeceras HTTP `page`, `pageSize`, `pageRecords` y `totalRecords`. El XML repite esos valores como elementos, que `XmlRecordReader` ignora. `?page=N` devuelve la página N y una página más allá del final devuelve `pageRecords = 0`.
+
+`downloadCsvData` y `downloadXmlRecords` leen por páginas de forma transparente:
+
+1. Piden la URL publicada tal cual (página 1, con su `pageSize`).
+2. Si la respuesta no trae la cabecera `totalRecords`, devuelven esa única página (episodios y energía no son paginados).
+3. Si la trae, acumulan `pageRecords` y piden `page=N+1` (se añade o se sustituye el parámetro `page`, sin tocar el resto de la consulta) hasta que lo acumulado sea igual a `totalRecords`.
+4. Cada página CSV salta su cabecera. Las listas de todas las páginas se concatenan en orden.
+5. Lanzan `OpenDataServiceException` si una página devuelve `pageRecords = 0` antes de llegar al total, si el total acumulado al final no coincide con `totalRecords`, o si se superan 1000 páginas.
+
+La cuenta usa los valores de las cabeceras, no las líneas del CSV, porque un campo entrecomillado puede ocupar varias líneas. `readCsv(InputStream, ...)` y `readXmlRecords(InputStream)` no cambian: la paginación solo existe en los métodos `download*`.
 ### Episodios
 
 Clase de dominio `org.opendata.madrid.domain.Episode`, POJO con `@Data`:
@@ -266,8 +319,9 @@ List<Episode> toNo2Episodes(String[] line);    // visible en el paquete, para pr
 List<Episode> toOzoneEpisodes(String[] line);
 ```
 
-- NO2: `https://datos.madrid.es/dataset/300403-0-calidad-aire-episodios-no2/resource/300403-0-calidad-aire-episodios-no2/download/300403-0-calidad-aire-episodios-no2.csv`.
-- Ozono: `https://datos.madrid.es/dataset/300402-0-calidad-aire-episodios-ozono/resource/300402-0-calidad-aire-episodios-ozono/download/300402-0-calidad-aire-episodios-ozono.csv`.
+- NO2: dataset `300403-0-calidad-aire-episodios-no2`, formato CSV. `package_show` devuelve hoy una URL en `airedemadrid.madrid.es` (`JUEGO_DATOS_activacion_protocolo_NO2.csv`), no en `datos.madrid.es`.
+- Ozono: dataset `300402-0-calidad-aire-episodios-ozono`, formato CSV. Hoy la URL está en `airedemadrid.madrid.es` (`JUEGO_DATOS_activacion_protocolo_O3.csv`).
+- Verificado el 7 de diciembre de 2026 con el host nuevo: ambos CSV responden 200, no tienen BOM y se decodifican bien como ISO-8859-1 (tildes correctas). NO2 tiene 13 campos. Ozono tiene 8, con `PROTOCOLO` y la cabecera corrupta `16:08`. La prueba `live` queda como regresión.
 - Cada línea con formato incorrecto (campos de menos, número o fecha inválidos) se registra con `log.error("...: {}", ...)` y se omite. Las líneas vacías se omiten sin registrar.
 - `toOzoneEpisodes` decide por `line.length`: 8 campos incluye `PROTOCOLO` en la posición 5. 7 campos sigue la documentación oficial.
 
@@ -301,7 +355,7 @@ public List<EnergyConsumption> readMonthlyData() throws OpenDataServiceException
 List<EnergyConsumption> toEnergyConsumption(String[] line); // visible en el paquete, para pruebas
 ```
 
-- URL: `https://datos.madrid.es/dataset/300430-0-consumo-energia-edificios/resource/300430-0-consumo-energia-edificios-csv/download/300430-0-consumo-energia-edificios-csv.csv` (responde 200 sin redirección).
+- URL: dataset `300430-0-consumo-energia-edificios`, formato CSV (el recurso XLSX se ignora por formato). Hoy `package_show` devuelve `.../300430-0-consumo-energia-edificios-csv/download/datos-abiertos_consumo-energia-edificios.csv`, distinto del nombre de fichero que usaba la versión anterior del diseño.
 - Usa `downloadCsvData(url, UTF_8, ';', true, this::toEnergyConsumption)`. `CsvReader` junta las líneas partidas dentro de comillas en un único registro.
 - Si faltan campos (menos de 20) o `AÑO`, `MES` o `ID` no son enteros, registra `log.error` y omite la fila. Las filas vacías se omiten sin registrar.
 - Para `TIPO`, `CLASE` y `UNIDADES` llama a `getByCode`. Si el valor no existe, registra `log.warn`, deja el campo en `null` y conserva la fila.
@@ -336,6 +390,8 @@ Una fila con 56 campos se interpreta como horaria. Cada par (`Hnn`, `Vnn`) produ
 | Situación | Resultado |
 | --- | --- |
 | Respuesta HTTP distinta de 200 | `OpenDataServiceException` con el código recibido |
+| `package_show` con `success` distinto de `true`, JSON mal formado o sin recurso del formato pedido | `OpenDataServiceException` con el dataset y el formato |
+| Paginación incompleta (página vacía antes del total, total distinto de `totalRecords` o más de 1000 páginas) | `OpenDataServiceException` con la URL y los totales |
 | Error de red, de CSV o de XML | `OpenDataServiceException` con la causa original |
 | Registro de medición con magnitud o provincia desconocida | `log.error` y se omite el registro, sin afectar al resto |
 | `Validation_Code` distinto de `V` | `Measure` con `status = N` |
@@ -352,6 +408,7 @@ Una fila con 56 campos se interpreta como horaria. Cada par (`Hnn`, `Vnn`) produ
   - `episodes-no2.csv` y `episodes-ozone.csv` en ISO-8859-1, con la cabecera corrupta del ozono.
   - `energy-consumption.csv` en UTF-8 con BOM, con una dirección con salto de línea entre comillas, `EXTERNO` y `kVArh`, un consumo vacío, un consumo negativo, `#N/D` y la unidad `0`.
   - Un registro con `Validation_Code` distinto de `V` (requisito 13.4).
+  - `package-show-212531.json`, `package-show-300403.json` y `package-show-300430.json`: respuestas reales de `package_show` recortadas, con recursos en orden distinto, formatos en mayúsculas y minúsculas, y recursos `API` y `PDF` que deben ignorarse. Se sirven con `HttpServer` local.
 - **Pruebas de caracterización**: antes de subir versiones, una prueba guarda como constantes los `Measure` esperados al leer los fixtures actuales `horario.xml` (con JAXB, que aún existe) y una línea CSV de 56 campos. Cuando se elimine JAXB, la misma prueba lee `horario.xml` con `XmlRecordReader` y compara con las mismas constantes (requisitos 6.7 y 7.7).
 - **Pruebas con red**: las existentes en `MadridAirQualityDataServiceTest` y `MadridWeatherDataServiceTest`, con `@Tag("live")`. Se eliminan las pruebas con red de TXT junto con los métodos. Se añaden pruebas con red para los métodos acumulados y de episodios.
 - **Pruebas del POM**: `mvn clean package -DskipTests`, `mvn test` y `mvn -Pgenerate-openapi generate-sources` (requisitos 1 a 5), `mvn -Pgenerate-openapi compile` y `mvn dependency:tree -Dscope=runtime` (requisito 16). La comprobación de versiones es una revisión del `pom.xml` y de `mvn versions:display-dependency-updates` en el informe de cambios.
@@ -447,6 +504,28 @@ Se usan pruebas de ejemplo (no propiedades) para las versiones del POM, las URLs
 
 **Validates: Requirements 17.1, 17.2, 17.3, 17.4, 17.8**
 
+### Property 15: `JsonParser` recupera cualquier documento JSON válido
+
+*Para todo* árbol generado de objetos, listas, cadenas (con tildes, comillas, barras invertidas, saltos de línea y caracteres de control), números, booleanos y `null`, escrito como JSON con escapes (`\"`, `\\`, `\n`, `\uXXXX`) y espacios arbitrarios entre elementos, `JsonParser.parse` devuelve un árbol igual al original.
+
+**Validates: Requirements 19.6**
+
+### Property 16: La URL resuelta es la del primer recurso con el formato pedido
+
+*Para toda* respuesta `package_show` con `success = true` y una lista de recursos con formatos y URLs arbitrarios (en cualquier orden, con el formato en mayúsculas o minúsculas, con recursos `API`, `PDF` y `JSON` intercalados), `resolveResourceUrl(id, "CSV")` devuelve el `url` del primer recurso cuyo formato es `CSV` sin distinguir mayúsculas, y lo mismo con `XML`. Una segunda llamada con el mismo dataset y formato no hace otra petición HTTP.
+
+**Validates: Requirements 19.1, 19.2, 19.3, 19.4**
+
+### Property 17: Una respuesta `package_show` inválida produce una excepción
+
+*Para toda* respuesta que sea un estado HTTP entre 400 y 599, un JSON mal formado, un JSON con `success` distinto de `true` o una lista de recursos sin el formato pedido, `resolveResourceUrl` lanza `OpenDataServiceException`.
+
+**Validates: Requirements 19.5**
+### Property 18: Las páginas concatenadas equivalen a la respuesta completa
+
+*Para todo* conjunto de registros (CSV de 56 campos o XML en el formato actual) partido en páginas de tamaño arbitrario entre 1 y el número de registros, servido por un `HttpServer` local con las cabeceras `page`, `pageRecords` y `totalRecords`, `downloadCsvData` y `downloadXmlRecords` devuelven la misma lista que una única respuesta con todos los registros. Si el servidor devuelve una página vacía antes de llegar a `totalRecords`, o un total distinto, lanzan `OpenDataServiceException`. Si la respuesta no trae `totalRecords`, se hace una sola petición.
+
+**Validates: Requirements 20.1, 20.2, 20.3, 20.4**
 ## Property Test Plan
 
 | Propiedad | Generadores de `jqwik` | Prueba |
@@ -465,6 +544,10 @@ Se usan pruebas de ejemplo (no propiedades) para las versiones del POM, las URLs
 | 12 | Filas válidas con un texto aleatorio que no coincide con ningún valor documentado | `EnergyConsumptionPropertyTest.unknownCodedValueKeepsRow` |
 | 13 | Mezcla de filas válidas y filas cortas o con enteros inválidos | `EnergyConsumptionPropertyTest.invalidRowsSkipped` |
 | 14 | Listas de registros con campos de texto arbitrario, separador, terminador y política de comillas aleatorios | `CsvReaderPropertyTest.matchesOpencsv` |
+| 15 | Árboles JSON aleatorios (mapas, listas, cadenas con escapes, números, booleanos, null), espacios aleatorios | `JsonParserPropertyTest.roundTrip` |
+| 16 | Listas de recursos con formato, mayúsculas y orden aleatorios, `HttpServer` local | `CkanResolverPropertyTest.picksFirstMatchingFormat` |
+| 17 | Estados 400 a 599, JSON truncado, `success=false`, recursos sin el formato pedido | `CkanResolverPropertyTest.invalidResponseThrows` |
+| 18 | Registros de 1 a 200 filas, tamaño de página aleatorio, páginas vacías o totales erróneos, con y sin cabeceras, `HttpServer` local | `PagingPropertyTest.pagesEqualSingleResponse` y `incompleteThrows` |
 
 Cada prueba lleva el comentario `Feature: update-dependencies, Property N: <título>`.
 
@@ -484,4 +567,6 @@ Cada prueba lleva el comentario `Feature: update-dependencies, Property N: <tít
 | 17 | `CsvReader`, Property 14 y pruebas de ejemplo (línea vacía, comillas sin cerrar) |
 | 18 | `XmlRecordReader`, Property 1 y pruebas de ejemplo (XML mal formado, DTD) |
 | 15 | Fixture `energy-consumption.csv` y pruebas sin red |
+| 19 | `CkanResourceResolver` (`resolveResourceUrl`), `JsonParser`, Properties 15, 16, 17 y pruebas `@Tag("live")` sobre los 6 datasets |
+| 20 | Lectura por páginas en `downloadCsvData` y `downloadXmlRecords`, Property 18 y prueba `@Tag("live")` que compara el número de `Measure` con `totalRecords` |
 | 13 | Fixtures y pruebas descritas en Testing Strategy |

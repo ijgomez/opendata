@@ -1,0 +1,39 @@
+{
+    "success":  true,
+    "result":  {
+                   "id":  "212531-0-calidad-aire-tiempo-real",
+                   "name":  "212531-0-calidad-aire-tiempo-real",
+                   "resources":  [
+                                     {
+                                         "id":  "212531-0-calidad-aire-tiempo-real",
+                                         "name":  "212531-0-calidad-aire-tiempo-real",
+                                         "format":  "JSON",
+                                         "url":  "https://ciudadesabiertas.madrid.es/dynamicAPI/API/query/calair_tiemporeal.json?pageSize=5000"
+                                     },
+                                     {
+                                         "id":  "212531-1-calidad-aire-tiempo-real",
+                                         "name":  "212531-1-calidad-aire-tiempo-real",
+                                         "format":  "XML",
+                                         "url":  "https://ciudadesabiertas.madrid.es/dynamicAPI/API/query/calair_tiemporeal.xml?pageSize=5000"
+                                     },
+                                     {
+                                         "id":  "212531-2-calidad-aire-tiempo-real",
+                                         "name":  "212531-2-calidad-aire-tiempo-real",
+                                         "format":  "CSV",
+                                         "url":  "https://ciudadesabiertas.madrid.es/dynamicAPI/API/query/calair_tiemporeal.csv?pageSize=5000"
+                                     },
+                                     {
+                                         "id":  "212531-3-calidad-aire-tiempo-real-api",
+                                         "name":  "212531-3-calidad-aire-tiempo-real-api",
+                                         "format":  "API",
+                                         "url":  "https://ciudadesabiertas.madrid.es/dynamicAPI/API/api.json"
+                                     },
+                                     {
+                                         "id":  "212531-4-calidad-aire-tiempo-real",
+                                         "name":  "212531-4-calidad-aire-tiempo-real",
+                                         "format":  "PDF",
+                                         "url":  "https://datos.madrid.es/dataset/212531-0-calidad-aire-tiempo-real/resource/212531-4-calidad-aire-tiempo-real/download/interprete_ficheros_20calidad_20del_20aire_global.pdf"
+                                     }
+                                 ]
+               }
+}

@@ -76,6 +76,10 @@ La comprobación del CSV de consumo de energía publicado el 6 de diciembre de 2
 - **Energy_Enums**: Los enums nuevos `SensorType` (`Externo`, `Procesado`, `telemedida`), `EnergyClass` (`Energía activa`, `Energía reactiva`, `Gas`) y `EnergyUnit` (`kWh`, `kvarh`, `m3`), cada uno con un método `getByCode` que ignora mayúsculas y minúsculas.
 - **Csv_Reader**: Clase nueva `CsvReader` del paquete `helpers`, que lee registros CSV con las clases de `java.io` y sustituye a `opencsv`.
 - **Xml_Record_Reader**: Clase nueva `XmlRecordReader` del paquete `helpers`, que lee registros de medición XML con StAX (`javax.xml.stream`) y sustituye a JAXB.
+- **Ckan_Api**: API CKAN del portal descrita en `https://datos.madrid.es/swagger/openapi.yaml`. La librería solo usa la operación `GET /api/3/action/package_show?id=<dataset>`.
+- **Resource_Url_Resolver**: Método `resolveResourceUrl(datasetId, format)` de `OpenDataService`, que obtiene con la Ckan_Api la URL de descarga de un recurso.
+- **Json_Parser**: Clase nueva `JsonParser` del paquete `helpers`, que lee JSON con clases del JDK y se usa solo para la respuesta de la Ckan_Api.
+- **Paged_Resource**: Recurso de `ciudadesabiertas.madrid.es` cuya respuesta incluye las cabeceras HTTP `page`, `pageSize`, `pageRecords` y `totalRecords`, y que admite el parámetro `page`. El servidor limita `pageSize` a 4500.
 - **Public_API**: Clases públicas de los paquetes `domain`, `enums`, `exceptions`, `helpers` y `services` del módulo.
 
 ## Requirements
@@ -323,3 +327,32 @@ La comprobación del CSV de consumo de energía publicado el 6 de diciembre de 2
 6. THE Xml_Record_Reader SHALL NOT process document type declarations or external entities.
 7. IF the XML is not well formed, THEN THE Xml_Record_Reader SHALL throw an exception that the services report as an `OpenDataServiceException`.
 8. THE Xml_Record_Reader SHALL return the records one at a time, without building the whole document in memory.
+
+### Requirement 19: Resolución de URLs con package_show
+
+**User Story:** Como mantenedor, quiero que la librería descubra la URL de cada recurso con la API CKAN del portal, para que no se rompa cuando el portal cambie de host o de nombre de fichero.
+
+#### Acceptance Criteria
+
+1. WHEN a service needs the download URL of a resource, THE service SHALL call `package_show` of the Ckan_Api with the identifier of the dataset.
+2. THE Resource_Url_Resolver SHALL return the `url` of the first resource of the dataset whose `format` equals the requested format (CSV or XML) ignoring letter case, and whose `url` is not empty.
+3. THE Resource_Url_Resolver SHALL NOT use the position, the `id` or the `name` of a resource to choose it.
+4. THE Resource_Url_Resolver SHALL call the Ckan_Api once for each dataset and format during the life of a service instance.
+5. IF the HTTP status is not 200, the response is not well formed JSON, `success` is not `true` or the dataset has no resource of the requested format, THEN THE Resource_Url_Resolver SHALL throw an `OpenDataServiceException` that names the dataset and the format.
+6. THE Json_Parser SHALL read the response using only classes of the JDK, and SHALL return the same tree for any valid JSON document, including escaped characters and `\uXXXX` sequences.
+7. THE services SHALL read the resource from the resolved URL whatever its host is (`ciudadesabiertas.madrid.es`, `airedemadrid.madrid.es` or `datos.madrid.es`).
+8. THE base URL of `package_show` SHALL be replaceable in Offline_Tests, so that the tests run against a local server with fixtures.
+9. THE Air_Quality_Data_Service, THE Weather_Data_Service, THE Episode_Service and THE Energy_Service SHALL NOT contain a fixed download URL of any resource, only the identifier of its dataset.
+
+### Requirement 20: Lectura de recursos paginados
+
+**User Story:** Como usuario de la librería, quiero recibir todos los registros de un recurso paginado, para no trabajar con datos recortados cuando el recurso supera el tamaño de página.
+
+#### Acceptance Criteria
+
+1. WHEN the response of a resource includes the header `totalRecords`, THE service SHALL request the following pages with the parameter `page` and the same other query parameters until the sum of the `pageRecords` values equals `totalRecords`.
+2. THE service SHALL return the records of all pages concatenated in page order, skipping the header line of each CSV page.
+3. IF a page reports `pageRecords` equal to 0 before the total is reached, or the final sum differs from `totalRecords`, or more than 1000 pages are needed, THEN THE service SHALL throw an `OpenDataServiceException`.
+4. WHERE the response does not include the header `totalRecords`, THE service SHALL return the records of that single response.
+5. THE service SHALL count the records with the header values and not with the number of lines of the CSV, because a quoted field can contain line breaks.
+6. WHEN the service reads the Air_Quality_Accumulated_Dataset or the Weather_Dataset live, THE returned `Measure` list SHALL contain the records of all pages.

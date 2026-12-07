@@ -3,6 +3,7 @@ package org.opendata.madrid.services;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.opendata.madrid.domain.Station;
 import org.opendata.madrid.exceptions.OpenDataServiceException;
@@ -10,6 +11,7 @@ import org.opendata.madrid.exceptions.OpenDataServiceException;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+@Tag("live")
 public class MadridWeatherStationServiceTest {
 
 	private MadridWeatherStationService madridWeatherStationService;

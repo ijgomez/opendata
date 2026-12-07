@@ -42,8 +42,11 @@ public class MadridWeatherStationService extends OpenDataService<Station> {
 				// 13 - RS (88);
 				// 14 -  P (89);
 				
-				station.setLongitude(line[22]);
-				station.setLatitude(line[23]);
+				// Decimal LONGITUD/LATITUD are the last two columns. The current CSV has
+				// 23 columns (indexes 21, 22); the former layout had 24 (indexes 22, 23).
+				int last = line.length - 1;
+				station.setLongitude(line[last - 1]);
+				station.setLatitude(line[last]);
 
 				stations.add(station);
 				

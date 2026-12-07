@@ -1,0 +1,21 @@
+{
+    "success":  true,
+    "result":  {
+                   "id":  "300403-0-calidad-aire-episodios-no2",
+                   "name":  "300403-0-calidad-aire-episodios-no2",
+                   "resources":  [
+                                     {
+                                         "id":  "300403-0-calidad-aire-episodios-no2",
+                                         "name":  "300403-0-calidad-aire-episodios-no2",
+                                         "format":  "CSV",
+                                         "url":  "https://airedemadrid.madrid.es/UnidadesDescentralizadas/Sostenibilidad/CalidadAire/Portal/04_Bases/04%20Ficheros/JUEGO_DATOS_activacion_protocolo_NO2.csv"
+                                     },
+                                     {
+                                         "id":  "300403-1-calidad-aire-episodios-no2",
+                                         "name":  "300403-1-calidad-aire-episodios-no2",
+                                         "format":  "PDF",
+                                         "url":  "https://datos.madrid.es/dataset/300403-0-calidad-aire-episodios-no2/resource/300403-1-calidad-aire-episodios-no2/download/estructuradsepisodiosno2.pdf"
+                                     }
+                                 ]
+               }
+}

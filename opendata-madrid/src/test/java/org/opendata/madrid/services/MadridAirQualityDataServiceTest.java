@@ -6,6 +6,7 @@ import java.util.List;
 
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.opendata.madrid.domain.Measure;
 import org.opendata.madrid.exceptions.OpenDataServiceException;
@@ -13,6 +14,7 @@ import org.opendata.madrid.exceptions.OpenDataServiceException;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+@Tag("live")
 class MadridAirQualityDataServiceTest {
 
 	private MadridAirQualityDataService madridAirQualityService;
@@ -20,20 +22,6 @@ class MadridAirQualityDataServiceTest {
 	@BeforeEach
 	void init () {
 		this.madridAirQualityService = new MadridAirQualityDataService();
-	}
-	
-	@Test
-	void testRealTimeTxtData() throws OpenDataServiceException {
-		List<Measure> results = madridAirQualityService.readRealTimeTxtData();
-		assertNotNull(results);
-		assertNotEquals(0, results.size());
-		results.stream().forEach(aq -> {
-			assertNotNull(aq.getDateTime());
-			assertNotNull(aq.getValue());
-			assertNotNull(aq.getMagnitude());
-			assertNotNull(aq.getStatus());
-			assertNotNull(aq.getStation());
-		});
 	}
 	
 	@Test
@@ -78,4 +66,30 @@ class MadridAirQualityDataServiceTest {
 		});
 	}
 
+	@Test
+	void testReadAccumulatedCsvData() throws OpenDataServiceException {
+		List<Measure> results = madridAirQualityService.readAccumulatedCsvData();
+		assertNotNull(results);
+		assertNotEquals(0, results.size());
+		results.stream().forEach(m -> {
+			assertNotNull(m.getDateTime());
+			assertNotNull(m.getValue());
+			assertNotNull(m.getMagnitude());
+			assertNotNull(m.getStatus());
+			assertNotNull(m.getStation());
+		});
+	}
+	@Test
+	void testReadAccumulatedXmlData() throws OpenDataServiceException {
+		List<Measure> results = madridAirQualityService.readAccumulatedXmlData();
+		assertNotNull(results);
+		assertNotEquals(0, results.size());
+		results.stream().forEach(m -> {
+			assertNotNull(m.getDateTime());
+			assertNotNull(m.getValue());
+			assertNotNull(m.getMagnitude());
+			assertNotNull(m.getStatus());
+			assertNotNull(m.getStation());
+		});
+	}
 }

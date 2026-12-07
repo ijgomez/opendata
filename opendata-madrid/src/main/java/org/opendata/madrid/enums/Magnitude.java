@@ -21,6 +21,7 @@ public enum Magnitude {
 	HIDROCARBUROS_TOTALES(42, "Hidrocarburos totales (hexano)", "TCH", Unit.MILLIG_M3),			
 	METANO(43, "Metano", "CH4", Unit.MILLIG_M3),
 	HIDROCARBUROS_NO_METALICOS(44, "Hidrocarburos no metánicos (hexano)", "NMHC", Unit.MILLIG_M3),
+	METAPARAXILENO(431, "Metaparaxileno", "MPX", Unit.MILLIG_M3),
 	RADIACION_ULTRAVIOLETA(80, "Radiación Ultravioleta", null, Unit.MW_M2),
 	VELOCIDAD_VIENTO(81, "Velocidad del Viento", null, Unit.M_S),
 	DIRECCION_VIENTO(82, "Dirección del Viento", null, null),

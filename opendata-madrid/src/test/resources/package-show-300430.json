@@ -1,0 +1,27 @@
+{
+    "success":  true,
+    "result":  {
+                   "id":  "300430-0-consumo-energia-edificios",
+                   "name":  "300430-0-consumo-energia-edificios",
+                   "resources":  [
+                                     {
+                                         "id":  "300430-0-consumo-energia-edificios-csv",
+                                         "name":  "300430-0-consumo-energia-edificios-csv",
+                                         "format":  "CSV",
+                                         "url":  "https://datos.madrid.es/dataset/300430-0-consumo-energia-edificios/resource/300430-0-consumo-energia-edificios-csv/download/datos-abiertos_consumo-energia-edificios.csv"
+                                     },
+                                     {
+                                         "id":  "300430-1-consumo-energia-edificios-xlsx",
+                                         "name":  "300430-1-consumo-energia-edificios-xlsx",
+                                         "format":  "XLSX",
+                                         "url":  "https://datos.madrid.es/dataset/300430-0-consumo-energia-edificios/resource/300430-1-consumo-energia-edificios-xlsx/download/datos-abiertos_consumo-energia-edificios.xlsx"
+                                     },
+                                     {
+                                         "id":  "300430-2-consumo-energia-edificios",
+                                         "name":  "300430-2-consumo-energia-edificios",
+                                         "format":  "PDF",
+                                         "url":  "https://datos.madrid.es/dataset/300430-0-consumo-energia-edificios/resource/300430-2-consumo-energia-edificios/download/estructura_ds_consumo_energc3ada_edificios_municipales.pdf"
+                                     }
+                                 ]
+               }
+}

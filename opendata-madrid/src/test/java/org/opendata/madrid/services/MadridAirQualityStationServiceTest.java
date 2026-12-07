@@ -8,10 +8,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.opendata.madrid.domain.Station;
 import org.opendata.madrid.exceptions.OpenDataServiceException;
 
+@Tag("live")
 class MadridAirQualityStationServiceTest {
 
 	private MadridAirQualityStationService madridAirQualityStationService;

@@ -1,0 +1,993 @@
+{
+  "pbtResults": {
+    "9.6 Escribir la prueba de propiedad de los errores HTTP": {
+      "status": "passed",
+      "lastRunTimestamp": 1796636297853
+    },
+    "9.3 Escribir la prueba de propiedad del estado": {
+      "status": "passed",
+      "lastRunTimestamp": 1796636572352
+    }
+  },
+  "executionHistory": {
+    "1.1 Escribir pruebas de caracterización con las fixtures actuales": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633559763
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633566168
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633673003
+      }
+    ],
+    "2.1 Actualizar versiones de dependencias y propiedades": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633559874
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633674976
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633755460
+      }
+    ],
+    "2.2 Actualizar plugins y configurar surefire": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560005
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633757367
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633778566
+      }
+    ],
+    "2.3 Verificar la compilación y corregir incompatibilidades": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560102
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633780499
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633837103
+      }
+    ],
+    "3. Checkpoint: build con las nuevas versiones": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560182
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633846528
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633875587
+      }
+    ],
+    "4.1 Ampliar `OpenDataService`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560268
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633937872
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634065666
+      }
+    ],
+    "4.2 Usar la hora de Madrid en `DateTimeHelper`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560349
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633878999
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633933652
+      }
+    ],
+    "4.3 Añadir la magnitud 431 a `Magnitude`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560425
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633879126
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633934197
+      }
+    ],
+    "4.4 Crear `XmlRecordReader`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560501
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633879731
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633935051
+      }
+    ],
+    "4.5 Actualizar `MadridOpenDataService`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560569
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634069767
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634135544
+      }
+    ],
+    "4.6 Crear `CsvReader`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560638
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633880276
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633935491
+      }
+    ],
+    "4.7 Eliminar JAXB y `ObjectHelper`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560716
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634230642
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634305592
+      }
+    ],
+    "4.8 Crear `JsonParser` y la resolución de URLs con `package_show`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560785
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634069831
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634135971
+      }
+    ],
+    "4.9 Leer por páginas en `OpenDataService`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560857
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634143209
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634228357
+      }
+    ],
+    "5.1 Actualizar `MadridAirQualityDataService`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560924
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634143296
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634227807
+      }
+    ],
+    "5.2 Actualizar `MadridWeatherDataService`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633560991
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634143375
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634227038
+      }
+    ],
+    "5.3 Quitar las dependencias que ya no se usan del POM": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561058
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634307586
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634423790
+      }
+    ],
+    "6.1 Crear el modelo `Episode`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561133
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633880690
+      },
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633935938
+      }
+    ],
+    "6.2 Crear `MadridAirQualityEpisodeService`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561199
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634143716
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634226606
+      }
+    ],
+    "7. Checkpoint: lectura adaptada": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561265
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634428172
+      }
+    ],
+    "8.1 Crear las fixtures en `src/test/resources`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561335
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634430037
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634574062
+      }
+    ],
+    "8.2 Escribir las pruebas sin red de mediciones": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561405
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634577171
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635244326
+      }
+    ],
+    "8.3 Escribir las pruebas sin red de episodios": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561474
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634577724
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635244493
+      }
+    ],
+    "8.4 Etiquetar y ajustar las pruebas con red": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561541
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634578514
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635244871
+      }
+    ],
+    "8.6 Escribir las pruebas del resolver de URLs": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561607
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634579071
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635245335
+      }
+    ],
+    "8.7 Escribir las pruebas de paginación": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561675
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634579580
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635245882
+      }
+    ],
+    "10. Checkpoint: todas las pruebas": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561754
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635249784
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635272058
+      }
+    ],
+    "11.1 Crear los enums `SensorType`, `EnergyClass` y `EnergyUnit`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561823
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635274827
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635306613
+      }
+    ],
+    "11.2 Crear el modelo `EnergyConsumption`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561892
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635308867
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635331235
+      }
+    ],
+    "11.3 Crear `MadridBuildingEnergyDataService`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633561958
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635331697
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635374311
+      }
+    ],
+    "11.4 Escribir la fixture y las pruebas sin red": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633562023
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635374768
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635491637
+      }
+    ],
+    "11.5 Escribir la prueba con red": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633562091
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635492161
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635534669
+      }
+    ],
+    "12. Checkpoint: consumo de energía": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633562236
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635537917
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635574198
+      }
+    ],
+    "13.1 Actualizar `.kiro/steering/tech.md`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633562307
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635574664
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635648161
+      }
+    ],
+    "13.2 Verificación final e informe de cambios": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633562375
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635648282
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635853625
+      }
+    ],
+    "13.3 Generar los documentos de requisitos y casos de prueba en Markdown": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633562440
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635853818
+      },
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636100597
+      },
+      {
+        "executionId": "3126d75b-569e-4915-9167-a6819d64c1dc",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796637133257
+      },
+      {
+        "executionId": "3126d75b-569e-4915-9167-a6819d64c1dc",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796637573721
+      }
+    ],
+    "1. Fijar el comportamiento actual antes de cambiar nada": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633673148
+      }
+    ],
+    "2. Actualizar dependencias y plugins del `pom.xml`": [
+      {
+        "executionId": "f1f29f61-5f8b-4cd5-8d83-b2c8f548c879",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796633837217
+      }
+    ],
+    "6. Añadir los episodios de contaminación": [
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634226670
+      }
+    ],
+    "4. Adaptar el núcleo de lectura al portal real": [
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634305646
+      }
+    ],
+    "5. Actualizar los servicios de calidad del aire y meteorología y quitar dependencias": [
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796634423876
+      }
+    ],
+    "8. Pruebas sin red y pruebas con red etiquetadas": [
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635245960
+      }
+    ],
+    "11. Añadir el consumo de energía en edificios municipales": [
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796635534795
+      }
+    ],
+    "13. Documentación y verificación final": [
+      {
+        "executionId": "5a4dd09d-34c1-422c-8c6f-4e30cdf29324",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636100715
+      }
+    ],
+    "8.5 Escribir pruebas de ejemplo de configuración y catálogos": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636167376
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636184983
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636315648
+      }
+    ],
+    "9.1 Escribir la prueba de propiedad del XML y el CSV": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636167471
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636185089
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636315790
+      }
+    ],
+    "9.2 Escribir la prueba de propiedad de la hora y la zona": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636167748
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636323193
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636532048
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636648943
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636941877
+      }
+    ],
+    "9.3 Escribir la prueba de propiedad del estado": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636168281
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636541443
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636600843
+      }
+    ],
+    "9.4 Escribir la prueba de propiedad del punto de muestreo": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636169071
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636602443
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636647756
+      }
+    ],
+    "9.5 Escribir la prueba de propiedad del BOM": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636169878
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636185174
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636316049
+      }
+    ],
+    "9.6 Escribir la prueba de propiedad de los errores HTTP": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636170436
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636185565
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636316769
+      }
+    ],
+    "9.7 Escribir la prueba de propiedad de ida y vuelta de NO2": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636170950
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636186137
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636317599
+      }
+    ],
+    "9.8 Escribir la prueba de propiedad de ida y vuelta de ozono": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636171731
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636323252
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636533564
+      }
+    ],
+    "9.9 Escribir la prueba de propiedad de líneas inválidas": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636172282
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636541513
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636598758
+      }
+    ],
+    "9.10 Escribir la prueba de propiedad de `CsvReader`": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636173072
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636323360
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636532735
+      }
+    ],
+    "9.11 Escribir las pruebas de propiedad de `JsonParser` y del resolver": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636173628
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636323421
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636531907
+      }
+    ],
+    "9.12 Escribir la prueba de propiedad de la paginación": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636174440
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636323970
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636600285
+      }
+    ],
+    "11.6 Escribir la prueba de propiedad de ida y vuelta de consumo": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636174948
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636542362
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636599583
+      }
+    ],
+    "11.7 Escribir la prueba de propiedad de los enums": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636175722
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636542823
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636601642
+      }
+    ],
+    "11.8 Escribir la prueba de propiedad de filas inválidas": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636176282
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636603070
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636647844
+      }
+    ],
+    "11.9 Escribir la prueba de propiedad de valores codificados desconocidos": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636177080
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636648269
+      },
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636942642
+      }
+    ],
+    "9. Pruebas basadas en propiedades con `jqwik`": [
+      {
+        "executionId": "de889ebd-1f1b-4e2c-a1a1-5316b8811065",
+        "chatSessionId": "sess_8b6bc43f-517b-427f-b4c3-10b08f70d982",
+        "timestamp": 1796636315842
+      }
+    ]
+  }
+}

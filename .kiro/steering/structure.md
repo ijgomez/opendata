@@ -1,24 +1,23 @@
-# Structure
+﻿# Structure
 
 ```
 opendata/                      Git root (README, LICENSE)
 └── opendata-madrid/           Maven module (pom.xml)
     └── src/
         ├── main/java/org/opendata/madrid/
-        │   ├── domain/        Model: Station, Measure
-        │   │   └── jaxb/      XML binding classes: Datos, DatoHorario, DatoDiario
-        │   ├── enums/         Region, Town, Magnitude, Unit, Technique, MeasureType, MeasureStatus
+        │   ├── domain/        Model: Station, Measure, Episode, EnergyConsumption
+        │   ├── enums/         Region, Town, Magnitude, Unit, Technique, MeasureType, MeasureStatus, EnergyClass, EnergyUnit, SensorType
         │   ├── exceptions/    OpenDataServiceException
-        │   ├── helpers/       ObjectHelper (JAXB unmarshal), DateTimeHelper
+        │   ├── helpers/       CsvReader, XmlRecordReader, JsonParser, DateTimeHelper
         │   └── services/      Download and mapping logic
         ├── main/resources/    opendata.properties (base URL)
-        └── test/              Mirrors main packages; resources hold sample CSV/XML and log4j2.xml
+        └── test/              Mirrors main packages; resources hold sample CSV/XML/JSON and log4j2.xml
 ```
 
 ## Service layering
 `OpenDataService<E>` (generic CSV/XML download via `HttpURLConnection`, uses `Transform<E>`)
 → `MadridOpenDataService<E>` (Madrid-specific mapping: `toMeasures`, `buildStation`, `buildMeasure`)
-→ concrete services: `MadridAirQuality{Station,Data}Service`, `MadridWeather{Station,Data}Service`.
+→ concrete services: `MadridAirQuality{Station,Data,Episode}Service`, `MadridWeather{Station,Data}Service`, `MadridBuildingEnergyDataService`.
 
 ## Rules
 - New data sets: add a `Madrid<Topic>{Station,Data}Service` extending `MadridOpenDataService`, and a matching test in `src/test/.../services`.
